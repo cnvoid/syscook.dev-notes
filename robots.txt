@@ -1,0 +1,39 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://syscook.dev/sitemap.xml
+
+# Allow all search engines to crawl all content
+# This ensures our tutorial content is accessible to Google and other search engines
+
+# Specific instructions for major search engines
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+# Block access to sensitive files
+Disallow: /.github/
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /package-lock.json
+Disallow: /yarn.lock
+
+# Allow access to documentation and tutorial content
+Allow: /docs/
+Allow: /blog/
+Allow: /tech-stack/
+Allow: /tutorials/
+
+# Additional sitemaps for better indexing
+Sitemap: https://syscook.dev/sitemap.xml
+Sitemap: https://syscook.dev/blog/sitemap.xml
+Sitemap: https://syscook.dev/docs/sitemap.xml

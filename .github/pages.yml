@@ -1,0 +1,113 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      
+    - name: Setup Pages
+      uses: actions/configure-pages@v4
+      
+    - name: Build documentation site
+      run: |
+        # Create a simple documentation site
+        mkdir -p _site
+        cp -r github-links/* _site/
+        
+        # Create index.html
+        cat > _site/index.html << 'EOF'
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>SysCook.dev - IT Learning Platform Documentation</title>
+            <meta name="description" content="Comprehensive IT learning platform with tutorials for Go, JavaScript, React, TypeScript, Docker, Kubernetes, MySQL, MongoDB, Redis and more.">
+            <link rel="canonical" href="https://syscook.dev">
+            <style>
+                body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+                .header { text-align: center; margin-bottom: 40px; }
+                .badge { display: inline-block; margin: 5px; padding: 5px 10px; background: #f0f0f0; border-radius: 5px; }
+                .content { line-height: 1.6; }
+                .footer { text-align: center; margin-top: 40px; color: #666; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>SysCook.dev - IT Learning Platform</h1>
+                <p>Comprehensive tutorials for modern software development</p>
+            </div>
+            
+            <div class="content">
+                <h2>🚀 About SysCook.dev</h2>
+                <p>SysCook.dev is a comprehensive IT learning platform designed to provide systematic, in-depth tutorials for modern software development technologies.</p>
+                
+                <h2>📚 Technology Coverage</h2>
+                <div class="badge">Go Programming</div>
+                <div class="badge">JavaScript</div>
+                <div class="badge">React</div>
+                <div class="badge">TypeScript</div>
+                <div class="badge">Next.js</div>
+                <div class="badge">Docker</div>
+                <div class="badge">Kubernetes</div>
+                <div class="badge">MySQL</div>
+                <div class="badge">MongoDB</div>
+                <div class="badge">Redis</div>
+                
+                <h2>🔗 Quick Links</h2>
+                <ul>
+                    <li><a href="https://syscook.dev">Homepage</a></li>
+                    <li><a href="https://syscook.dev/docs">All Tutorials</a></li>
+                    <li><a href="https://syscook.dev/tech-stack">Tech Stack</a></li>
+                    <li><a href="https://syscook.dev/blog">Blog</a></li>
+                </ul>
+                
+                <h2>📖 Documentation</h2>
+                <ul>
+                    <li><a href="README.md">Complete Platform Overview</a></li>
+                    <li><a href="GO-TUTORIAL-GUIDE.md">Go Programming Tutorial</a></li>
+                    <li><a href="JAVASCRIPT-FRONTEND-GUIDE.md">JavaScript & Frontend Development</a></li>
+                    <li><a href="DEVOPS-CLOUD-GUIDE.md">DevOps & Cloud Computing</a></li>
+                    <li><a href="DATABASE-TUTORIAL-GUIDE.md">Database Technologies</a></li>
+                    <li><a href="SEO-OPTIMIZATION-GUIDE.md">SEO Optimization Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer">
+                <p>Visit <a href="https://syscook.dev">syscook.dev</a> to start learning today!</p>
+            </div>
+        </body>
+        </html>
+        EOF
+        
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

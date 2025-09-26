@@ -1,0 +1,90 @@
+name: Update GitHub Documentation
+
+on:
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      update_type:
+        description: 'Type of update to perform'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+        - all
+        - content
+        - links
+        - metadata
+
+jobs:
+  update-documentation:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: |
+        cd syscook
+        npm ci
+        
+    - name: Build site
+      run: |
+        cd syscook
+        npm run build
+        
+    - name: Update documentation metadata
+      if: ${{ github.event.inputs.update_type == 'all' || github.event.inputs.update_type == 'metadata' }}
+      run: |
+        # Update last modified dates
+        find github-links -name "*.md" -exec touch {} \;
+        
+        # Update badges with current date
+        sed -i "s/Updated:.*/Updated: $(date +'%Y-%m-%d')/g" github-links/README.md
+        
+    - name: Update content links
+      if: ${{ github.event.inputs.update_type == 'all' || github.event.inputs.update_type == 'links' }}
+      run: |
+        # Update internal links to point to latest content
+        find github-links -name "*.md" -exec sed -i 's|syscook\.dev/docs|syscook.dev/docs|g' {} \;
+        
+    - name: Generate sitemap
+      run: |
+        # Create a simple sitemap for the documentation
+        cat > github-links/sitemap.txt << EOF
+        https://syscook.dev/
+        https://syscook.dev/docs/
+        https://syscook.dev/docs/backend/go/
+        https://syscook.dev/docs/frontend/javascript/
+        https://syscook.dev/docs/frontend/react/
+        https://syscook.dev/docs/frontend/typescript/
+        https://syscook.dev/docs/frontend/nextjs/
+        https://syscook.dev/docs/devops/docker/
+        https://syscook.dev/docs/devops/kubernetes/
+        https://syscook.dev/docs/database/mysql/
+        https://syscook.dev/docs/database/mongodb/
+        https://syscook.dev/docs/database/redis/
+        https://syscook.dev/tech-stack/
+        https://syscook.dev/blog/
+        EOF
+        
+    - name: Commit changes
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add github-links/
+        git diff --staged --quiet || git commit -m "Update GitHub documentation - $(date +'%Y-%m-%d')"
+        
+    - name: Push changes
+      uses: ad-m/github-push-action@master
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        branch: main
