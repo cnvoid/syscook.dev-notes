@@ -237,3 +237,4 @@ Our frontend tutorials prepare you for:
 
 [![Learn Frontend](https://img.shields.io/badge/Learn-Frontend%20Development-green?style=for-the-badge&logo=code)](https://syscook.dev/docs/frontend)
 [![Visit SysCook](https://img.shields.io/badge/Visit-syscook.dev-red?style=for-the-badge&logo=web)](https://syscook.dev)
+

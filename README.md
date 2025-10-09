@@ -16,6 +16,14 @@
 - **🔧 Modern Tech Stack**: Latest technologies and best practices
 - **📖 SEO-Optimized Content**: Search-friendly documentation structure
 
+## 📖 Specialized Guides
+
+- **[CI/CD Pipeline Guide](./CICD-PIPELINE-GUIDE.md)** - Complete guide to continuous integration and deployment
+- **[DevOps & Cloud Guide](./DEVOPS-CLOUD-GUIDE.md)** - Comprehensive DevOps and cloud computing resources
+- **[Database Tutorial Guide](./DATABASE-TUTORIAL-GUIDE.md)** - Database technologies and best practices
+- **[JavaScript & Frontend Guide](./JAVASCRIPT-FRONTEND-GUIDE.md)** - Frontend development essentials
+- **[Go Tutorial Guide](./GO-TUTORIAL-GUIDE.md)** - Go programming language mastery
+
 ## 🛠️ Technology Coverage
 
 ### Frontend Development
@@ -39,7 +47,8 @@
 ### DevOps & Infrastructure
 - **Docker** - Containerization, multi-stage builds, orchestration
 - **Kubernetes** - Container orchestration, scaling, service mesh
-- **CI/CD** - Continuous integration, automated deployment, monitoring
+- **[CI/CD](./CICD-PIPELINE-GUIDE.md)** - Continuous integration, automated deployment, monitoring  
+  Complete guide: [syscook.dev/docs/devops/cicd](https://syscook.dev/docs/devops/cicd)
 
 ### Cloud Computing
 - **AWS** - Cloud services, serverless, infrastructure as code
@@ -148,3 +157,4 @@ This project is open source and available under the [MIT License](LICENSE).
 **Start your learning journey today at [syscook.dev](https://syscook.dev) - Your comprehensive IT learning platform!**
 
 [![SysCook.dev](https://img.shields.io/badge/Visit-syscook.dev-red?style=for-the-badge&logo=web)](https://syscook.dev)
+

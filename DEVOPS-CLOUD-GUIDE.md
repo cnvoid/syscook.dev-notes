@@ -38,11 +38,12 @@ Our **multi-technology DevOps tutorial** covers:
 - **CloudFormation** - Infrastructure as Code
 
 #### 🔄 CI/CD Pipeline
-- **Pipeline Design** - Automated build and deployment workflows
-- **Automated Testing** - Unit, integration, and end-to-end testing
-- **Deployment Strategies** - Blue-green, canary, and rolling deployments
-- **Monitoring & Alerting** - Application and infrastructure monitoring
-- **Security & Compliance** - DevSecOps and security best practices
+- **[CI/CD Fundamentals](https://syscook.dev/docs/devops/cicd/fundamentals/cicd-core-concepts)** - Core concepts and pipeline design
+- **[GitHub Actions](https://syscook.dev/docs/devops/cicd/github-actions/fundamentals)** - Modern cloud-native CI/CD workflows
+- **[Jenkins](https://syscook.dev/docs/devops/cicd/jenkins/architecture-setup)** - Enterprise self-hosted automation
+- **[Automated Testing](https://syscook.dev/docs/devops/cicd/automated-testing/testing-strategies)** - Unit, integration, security testing
+- **[Deployment Strategies](https://syscook.dev/docs/devops/cicd/deployment-strategies/deployment-strategies)** - Blue-green, canary, rolling deployments
+- **[Monitoring & Logging](https://syscook.dev/docs/devops/cicd/monitoring-logging/monitoring-systems)** - Observability and operations automation
 
 ## 🎯 Why Learn DevOps with SysCook.dev?
 
@@ -253,3 +254,4 @@ Our tutorials prepare you for:
 
 [![Learn DevOps](https://img.shields.io/badge/Learn-DevOps%20%26%20Cloud-purple?style=for-the-badge&logo=docker)](https://syscook.dev/docs/devops)
 [![Visit SysCook](https://img.shields.io/badge/Visit-syscook.dev-red?style=for-the-badge&logo=web)](https://syscook.dev)
+
